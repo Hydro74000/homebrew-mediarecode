@@ -1,17 +1,17 @@
 class Muxiveo < Formula
   desc "GUI video workflow tool for remuxing, encoding, Dolby Vision and HDR10+"
   homepage "https://github.com/Hydro74000/muxiveo"
-  version "5.1.1"
+  version "5.2.0"
   license "GPL-3.0-or-later"
 
   on_linux do
-    url "https://github.com/Hydro74000/muxiveo/releases/download/v5.1.1/Muxiveo-x86_64_allinc-5.1.1.AppImage"
-    sha256 "cec3f057c1388e1fffd3759043753c86b235dfef13b6130e53b990b26d612106"
+    url "https://github.com/Hydro74000/muxiveo/releases/download/v5.2.0/Muxiveo-x86_64_allinc-5.2.0.AppImage"
+    sha256 "d6640abe4af72bd15709dccb1a2ef780e073eead2c560b773abfc2597f0bd4c1"
   end
 
   on_macos do
-    url "https://github.com/Hydro74000/muxiveo/releases/download/v5.1.1/Muxiveo-5.1.1-homebrew-macos.tar.gz"
-    sha256 "22e9c57cabe89ca1bf92e7f2f20bb69685ae42bdbd9b35047b4c0ae503ce2120"
+    url "https://github.com/Hydro74000/muxiveo/releases/download/v5.2.0/Muxiveo-5.2.0-homebrew-macos.tar.gz"
+    sha256 "964249e6f101cd1c18a122280d639a93a9cf571a209891adf4b20c32e6b0ae9e"
 
     depends_on "ffmpeg"
     depends_on "mediainfo"
@@ -135,6 +135,8 @@ class Muxiveo < Formula
 
           validator = shutil.which("desktop-file-validate")
           if validator:
+              # Outil XDG résolu par shutil.which, argv, sans shell.
+              # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit, python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args
               result = subprocess.run([validator, str(desktop_file)], check=False, capture_output=True, text=True)
               _log(f"desktop-file-validate rc={result.returncode}")
               if result.stdout:
@@ -159,6 +161,8 @@ class Muxiveo < Formula
                   args.extend(["-q", "-t", str((data_home / "icons" / "hicolor"))])
               elif command == "xdg-desktop-menu":
                   args.append("forceupdate")
+              # Outil XDG résolu par shutil.which, argv, sans shell.
+              # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit, python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args
               result = subprocess.run(args, check=False, capture_output=True, text=True)
               _log(f"{command} rc={result.returncode}")
               if result.stdout:
