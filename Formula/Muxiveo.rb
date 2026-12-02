@@ -1,17 +1,17 @@
 class Muxiveo < Formula
   desc "GUI video workflow tool for remuxing, encoding, Dolby Vision and HDR10+"
   homepage "https://github.com/Hydro74000/muxiveo"
-  version "5.2.0"
+  version "5.2.1"
   license "GPL-3.0-or-later"
 
   on_linux do
-    url "https://github.com/Hydro74000/muxiveo/releases/download/v5.2.0/Muxiveo-x86_64_allinc-5.2.0.AppImage"
-    sha256 "d6640abe4af72bd15709dccb1a2ef780e073eead2c560b773abfc2597f0bd4c1"
+    url "https://github.com/Hydro74000/muxiveo/releases/download/v5.2.1/Muxiveo-x86_64_allinc_novidia-5.2.1.AppImage"
+    sha256 "75c2bce25890aab4bbd9260f6bbcd6a2fd21363fe8ade9e6ad4c7b2079efe543"
   end
 
   on_macos do
-    url "https://github.com/Hydro74000/muxiveo/releases/download/v5.2.0/Muxiveo-5.2.0-homebrew-macos.tar.gz"
-    sha256 "964249e6f101cd1c18a122280d639a93a9cf571a209891adf4b20c32e6b0ae9e"
+    url "https://github.com/Hydro74000/muxiveo/releases/download/v5.2.1/Muxiveo-5.2.1-homebrew-macos.tar.gz"
+    sha256 "4062f6bcf140e38bddb4cb06051f53d4da3f78e7d8005fa8760f858d449c732c"
 
     depends_on "ffmpeg"
     depends_on "mediainfo"
